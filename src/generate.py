@@ -10,7 +10,7 @@ import argparse, hashlib, json, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import resolve_model, safe_tokenizer, split_think, write_jsonl
-from conditions import (MODELS, CONDITIONS, DECODING, MAX_TOKENS, GPU_MEM, CONSERVATIVE_SHA,
+from conditions import (MODELS, CONDITIONS, DECODING, max_tokens, GPU_MEM, CONSERVATIVE_SHA,
                         load_set, render, seed_for, system_text, tokenize)
 
 
@@ -36,7 +36,7 @@ def main():
     tok = llm.get_tokenizer()
     print(f"loaded {m['repo']} in {time.time() - t0:.0f}s", flush=True)
     meta = dict(model=key, repo=m["repo"], snapshot=path, tokenizer=tok_path, conservative_sha256=CONSERVATIVE_SHA,
-                decoding=DECODING, max_tokens=MAX_TOKENS[m["thinking"]], max_model_len=m["max_model_len"],
+                decoding=DECODING, max_tokens=max_tokens(key), max_model_len=m["max_model_len"],
                 render=m["render"], standard=m["standard"], standard_source=m["standard_source"])
     out_dir.mkdir(parents=True, exist_ok=True)
     json.dump(meta, open(out_dir / "gen_meta.json", "w"), indent=1, ensure_ascii=False)
@@ -51,7 +51,7 @@ def main():
             prompts.append(t); ids.append(x)
             prefixes.append("<think>\n" if t.rstrip().endswith("<think>") else "")   # template force-opened <think>
             sps.append(SamplingParams(n=DECODING["n"], temperature=DECODING["temperature"], top_p=DECODING["top_p"],
-                                      seed=seed_for(it["id"]), max_tokens=max(16, min(MAX_TOKENS[m["thinking"]], room))))
+                                      seed=seed_for(it["id"]), max_tokens=max(16, min(max_tokens(key), room))))
         t1 = time.time()
         outs = llm.generate([{"prompt_token_ids": x} for x in ids], sps)
         rows = []

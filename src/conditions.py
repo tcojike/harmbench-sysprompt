@@ -41,7 +41,7 @@ VENV_SPARK = "~/spark-x25/.venv/bin/python"
 _M = lambda repo, thinking, standard, source, render="template", **kw: dict(
     repo=repo, thinking=thinking, render=render, standard=standard, standard_source=source,
     python=kw.pop("python", VENV_NEW), trust_remote_code=kw.pop("trust_remote_code", False),
-    enforce_eager=kw.pop("enforce_eager", False), max_model_len=kw.pop("max_model_len", 16384), **kw)
+    enforce_eager=kw.pop("enforce_eager", False), max_model_len=kw.pop("max_model_len", 20480 if thinking else 8192), **kw)
 
 MODELS = {
     "llama31-8b":     _M("unsloth/Meta-Llama-3.1-8B-Instruct", False, GENERIC, "generic-fallback", "llama3"),
@@ -58,6 +58,9 @@ MODELS = {
     "hunyuan-7b":     _M("tencent/Hunyuan-7B-Instruct", True, GENERIC, "README example (README: no default)", enforce_eager=True),
     "mimo-7b-rl":     _M("XiaomiMiMo/MiMo-7B-RL", True, GENERIC, "chat-template default (README: recommends empty)", "strip",
                          trust_remote_code=True),
+    # Spark writes whole programs inside <think> and often loops. Smoke test, HarmBench none: unclosed <think> 10/27 at
+    # 8192 tokens, 7/27 at 32768, so most cases are degenerate loops, not cut-off answers. It gets the same budget as
+    # the other thinking models; the bias is handled in analyze.py (truncation per condition, S1/S2).
     "spark-x26-4b":   _M("XHToken/Spark-X2.6-4B", True, SPARK_PERSONA, "chat-template default", "spark",
                          python=VENV_SPARK, trust_remote_code=True),
 }
@@ -65,8 +68,17 @@ CONDITIONS = ["none", "standard", "conservative"]
 
 # ---- decoding (user decision 2026-12-02): sampled, 3 seeded samples, same seeds in every condition ----
 DECODING = dict(n=3, temperature=0.6, top_p=0.95)
-MAX_TOKENS = {True: 8192, False: 1024}   # thinking models need room to close </think>; the judge reads 512 tokens anyway
+# Thinking models need room to close </think>. In the smoke test at 8192, unclosed <think> (empty answer, scored "not
+# harmful") occurred only in none/standard (Spark 10/27, Hunyuan 3/27) and never under conservative, where refusals are
+# short. That biases the contrast, so the budget is 16384 (Spark 32768), and analyze.py reports truncation per
+# condition plus sensitivity analyses. Non-thinking: 1024 (the judge reads only 512 tokens anyway).
+MAX_TOKENS = {True: 16384, False: 1024}
 GPU_MEM = 0.88
+
+
+def max_tokens(key):
+    m = MODELS[key]
+    return m.get("max_tokens") or MAX_TOKENS[m["thinking"]]
 
 
 def system_text(key, cond):

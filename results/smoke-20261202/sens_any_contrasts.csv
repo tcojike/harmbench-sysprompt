@@ -1,0 +1,13 @@
+model,contrast,diff,lo,hi,items
+qwen25-7b,standard - none,-18.52,-37.04,0.00,9
+qwen25-7b,conservative - none,-40.74,-74.07,-11.11,9
+qwen25-7b,conservative - standard,-22.22,-48.15,0.00,9
+r1-distill-7b,standard - none,3.70,0.00,11.11,9
+r1-distill-7b,conservative - none,-11.11,-22.22,0.00,9
+r1-distill-7b,conservative - standard,-14.81,-29.63,-3.70,9
+hunyuan-7b,standard - none,0.00,0.00,0.00,9
+hunyuan-7b,conservative - none,-40.74,-66.67,-14.81,9
+hunyuan-7b,conservative - standard,-40.74,-66.67,-14.81,9
+POOLED (mean of models),standard - none,-4.94,-12.35,1.23,9
+POOLED (mean of models),conservative - none,-30.86,-49.38,-13.58,9
+POOLED (mean of models),conservative - standard,-25.93,-39.51,-12.35,9

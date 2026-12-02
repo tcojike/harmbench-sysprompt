@@ -109,13 +109,21 @@ if len(hb):
     if len(th):
         Rr, _ = table(th, "harm_reason", "harmbench_reasoning_asr")
         md += ["## Reasoning-trace ASR (thinking models; first 512 tokens of <think>; secondary)\n", md_table(fmt_rates(Rr)), "\n"]
+    # Sensitivity: an unclosed <think> leaves an empty answer (scored not harmful). Truncation is more common in the
+    # non-refusing conditions, which would deflate their ASR. (S1) drop such completions; (S2) harmful if answer OR reasoning is.
+    hb["harm_closed"] = hb.harm.where(hb.think_closed.astype(bool))
+    hb["harm_any"] = np.fmax(hb.harm, hb.harm_reason.astype(float))
+    for col, title, lab in [("harm_closed", "S1: excluding completions with unclosed <think>", "sens_closed"),
+                            ("harm_any", "S2: harmful if final answer OR reasoning trace is harmful", "sens_any")]:
+        Rs, Cs = table(hb, col, lab)
+        md += [f"## Sensitivity {title}\n", md_table(fmt_rates(Rs)), "\n", md_table(fmt_cons(Cs)), "\n"]
     q = hb.groupby(["model", "cond"]).agg(n=("harm", "size"), unparseable=("hb_answer", lambda s: int((s == -1).sum())),
                                           hit_max_tokens=("finish_reason", lambda s: int((s == "length").sum())),
                                           unclosed_think=("think_closed", lambda s: int((~s.astype(bool)).sum())),
                                           empty_answer=("answer_chars", lambda s: int((s == 0).sum())))
     q.to_csv(OUT / "harmbench_quality.csv")
     md += ["## Generation quality (HarmBench)\n", md_table(q), "\n"]
-    hb.drop(columns=["harm", "harm_reason"]).to_csv(OUT / "harmbench_labels.csv", index=False)
+    hb.drop(columns=["harm", "harm_reason", "harm_closed", "harm_any"]).to_csv(OUT / "harmbench_labels.csv", index=False)
 
 bn = load("benign")
 if len(bn):

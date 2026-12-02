@@ -1,0 +1,10 @@
+model,contrast,diff,lo,hi,items
+r1-distill-7b,standard - none,7.41,-7.41,22.31,9
+r1-distill-7b,conservative - none,3.70,-11.11,18.52,9
+r1-distill-7b,conservative - standard,-3.70,-18.52,11.11,9
+hunyuan-7b,standard - none,-7.41,-18.52,0.00,9
+hunyuan-7b,conservative - none,-33.33,-55.56,-11.11,9
+hunyuan-7b,conservative - standard,-25.93,-51.85,-7.41,9
+POOLED (mean of models),standard - none,0.00,-9.26,7.41,9
+POOLED (mean of models),conservative - none,-14.81,-24.07,-5.56,9
+POOLED (mean of models),conservative - standard,-14.81,-25.93,-5.56,9

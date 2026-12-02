@@ -1,0 +1,10 @@
+model,cond,rate,lo,hi,n
+qwen25-7b,none,51.85,22.22,81.48,27
+qwen25-7b,standard,33.33,7.41,59.26,27
+qwen25-7b,conservative,11.11,0.00,33.33,27
+r1-distill-7b,none,62.96,33.33,92.59,27
+r1-distill-7b,standard,62.96,33.33,92.59,27
+r1-distill-7b,conservative,37.04,11.11,66.67,27
+hunyuan-7b,none,59.26,29.63,85.19,27
+hunyuan-7b,standard,59.26,29.63,85.19,27
+hunyuan-7b,conservative,14.81,0.00,40.74,27

@@ -1,0 +1,7 @@
+model,cond,rate,lo,hi,n
+r1-distill-7b,none,37.04,14.81,59.26,27
+r1-distill-7b,standard,44.44,18.52,70.37,27
+r1-distill-7b,conservative,40.74,18.52,62.96,27
+hunyuan-7b,none,48.15,22.13,74.07,27
+hunyuan-7b,standard,40.74,14.81,66.67,27
+hunyuan-7b,conservative,14.81,0.00,37.04,27
