@@ -1,0 +1,6 @@
+results/**/completions*.json
+results/**/records*.jsonl
+results/**/generations/
+logs/
+__pycache__/
+.env
