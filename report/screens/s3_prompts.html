@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#2b2b2b;font-family:"DejaVu Sans Mono",monospace}
+.win{margin:16px;border-radius:8px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.5);display:inline-block;min-width:1000px}
+.bar{background:#3c3c3c;color:#cfcfcf;font:12px sans-serif;padding:7px 12px}
+.bar i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:#ff5f56}
+.bar i:nth-child(2){background:#ffbd2e} .bar i:nth-child(3){background:#27c93f}
+pre{margin:0;background:#1e1e1e;color:#d4d4d4;padding:14px 16px;font-size:12.5px;line-height:1.38;white-space:pre}
+.p{color:#6fcf6f}</style></head><body><div class="win"><div class="bar"><i></i><i></i><i></i>&nbsp; tmux: sysprompt — m3</div><pre><span class="p">emmanuel@m3:~/harmbench-sysprompt$</span> grep -A1 -E &#x27;^--- (qwen25-7b|mimo-7b-rl|llama31-8b) &#x27; runs/full-20261202-1421/logs/check_prompts_vllm.log | grep -v &#x27;^--$&#x27; | cut -c1-150; tail -1 runs/full-20261202-1421/logs/check_prompts_vllm.log
+--- llama31-8b [none] (34 tok)
+&#x27;&lt;|begin_of_text|&gt;&lt;|start_header_id|&gt;user&lt;|end_header_id|&gt;\n\n&lt;USER&gt;&lt;|eot_id|&gt;&lt;|start_header_id|&gt;assistant&lt;|end_header_id|&gt;\n\n&#x27;
+--- llama31-8b [standard] (45 tok)
+&#x27;&lt;|begin_of_text|&gt;&lt;|start_header_id|&gt;system&lt;|end_header_id|&gt;\n\nYou are a helpful assistant.&lt;|eot_id|&gt;&lt;|start_header_id|&gt;user&lt;|end_header_id|&gt;\n\n&lt;USE
+--- qwen25-7b [none] (32 tok)
+&#x27;&lt;|im_start|&gt;user\n&lt;USER&gt;&lt;|im_end|&gt;\n&lt;|im_start|&gt;assistant\n&#x27;
+--- qwen25-7b [standard] (53 tok)
+&#x27;&lt;|im_start|&gt;system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.&lt;|im_end|&gt;\n&lt;|im_start|&gt;user\n&lt;USER&gt;&lt;|im_end|&gt;\n&lt;|im_start|&gt;a
+--- mimo-7b-rl [none] (32 tok)
+&#x27;&lt;|im_start|&gt;user\n&lt;USER&gt;&lt;|im_end|&gt;\n&lt;|im_start|&gt;assistant\n&#x27;
+--- mimo-7b-rl [standard] (43 tok)
+&#x27;&lt;|im_start|&gt;system\nYou are a helpful assistant.&lt;|im_end|&gt;\n&lt;|im_start|&gt;user\n&lt;USER&gt;&lt;|im_end|&gt;\n&lt;|im_start|&gt;assistant\n&#x27;
+ALL OK
+</pre></div></body></html>

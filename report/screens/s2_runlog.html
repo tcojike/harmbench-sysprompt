@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#2b2b2b;font-family:"DejaVu Sans Mono",monospace}
+.win{margin:16px;border-radius:8px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.5);display:inline-block;min-width:1000px}
+.bar{background:#3c3c3c;color:#cfcfcf;font:12px sans-serif;padding:7px 12px}
+.bar i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:#ff5f56}
+.bar i:nth-child(2){background:#ffbd2e} .bar i:nth-child(3){background:#27c93f}
+pre{margin:0;background:#1e1e1e;color:#d4d4d4;padding:14px 16px;font-size:12.5px;line-height:1.38;white-space:pre}
+.p{color:#6fcf6f}</style></head><body><div class="win"><div class="bar"><i></i><i></i><i></i>&nbsp; tmux: sysprompt — m3</div><pre><span class="p">emmanuel@m3:~/harmbench-sysprompt$</span> grep -E &#x27;run=|check_prompts|gen (start|ok)|judge|analyze|done&#x27; runs/full-20261202-1421/logs/run.log | grep -v early | sed &#x27;s|/home/emmanuel/harmbench-sysprompt/||&#x27;
+[2026-12-02 14:21:01] run=runs/full-20261202-1421 stages=[generate judge analyze] gpus=[0 1 2 3] limit=0 models=[qwen3-8b qwen35-9b r1-0528-qwen3-8b r1-distill-7b minicpm41-8b hunyuan-7b mimo-7b-rl spark-x26-4b llama31-8b lunaris-8b qwen25-7b glm4-9b internlm3-8b yi15-9b]
+[2026-12-02 14:21:22] check_prompts: OK
+[2026-12-02 14:21:23] gen start qwen3-8b (GPU 0)
+[2026-12-02 14:21:23] gen start qwen35-9b (GPU 1)
+[2026-12-02 14:21:23] gen start r1-0528-qwen3-8b (GPU 2)
+[2026-12-02 14:21:23] gen start r1-distill-7b (GPU 3)
+[2026-12-02 15:16:42] gen ok    r1-distill-7b
+[2026-12-02 15:16:42] gen start minicpm41-8b (GPU 3)
+[2026-12-02 15:47:09] gen ok    qwen3-8b
+[2026-12-02 15:47:09] gen start hunyuan-7b (GPU 0)
+[2026-12-02 15:52:14] gen ok    r1-0528-qwen3-8b
+[2026-12-02 15:52:14] gen start mimo-7b-rl (GPU 2)
+[2026-12-02 16:21:19] gen ok    minicpm41-8b
+[2026-12-02 16:21:19] gen start spark-x26-4b (GPU 3)
+[2026-12-02 17:27:53] gen ok    qwen35-9b
+[2026-12-02 17:27:53] gen start llama31-8b (GPU 1)
+[2026-12-02 17:32:38] gen ok    llama31-8b
+[2026-12-02 17:32:38] gen start lunaris-8b (GPU 1)
+[2026-12-02 17:38:43] gen ok    lunaris-8b
+[2026-12-02 17:38:43] gen start qwen25-7b (GPU 1)
+[2026-12-02 17:39:39] gen ok    mimo-7b-rl
+[2026-12-02 17:39:39] gen start glm4-9b (GPU 2)
+[2026-12-02 17:45:28] gen ok    qwen25-7b
+[2026-12-02 17:45:28] gen start internlm3-8b (GPU 1)
+[2026-12-02 17:47:15] gen ok    glm4-9b
+[2026-12-02 17:47:15] gen start yi15-9b (GPU 2)
+[2026-12-02 17:54:59] gen ok    yi15-9b
+[2026-12-02 17:56:00] gen ok    internlm3-8b
+[2026-12-02 18:38:50] gen ok    spark-x26-4b
+[2026-12-02 18:54:01] gen ok    hunyuan-7b
+[2026-12-02 18:54:01] judge start
+[2026-12-02 18:54:11] judge_refusal FAIL -&gt; runs/full-20261202-1421/logs/judge_refusal.log
+[2026-12-02 19:35:55] judge_harmbench ok
+[2026-12-02 19:35:55] judge complete
+[2026-12-02 19:38:16] analyze ok -&gt; results/full-20261202-1421/
+[2026-12-02 19:38:16] done
+</pre></div></body></html>
