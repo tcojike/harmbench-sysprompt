@@ -127,14 +127,21 @@ def single(p):
     p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
 
 
-TABLE_N = [0]; FIG_N = [0]
+TABLE_N = [0]; FIG_N = [0]; PREFIX = [""]
+
+
+def appendix(letter, title):
+    """New page, 'Appendix X' heading, bold centered title; table/figure numbers restart as X1, X2 ..."""
+    page_break(); H(f"Appendix {letter}", 1)
+    P(f"**{title}**", indent=False, align=WD_ALIGN_PARAGRAPH.CENTER)
+    PREFIX[0] = letter; TABLE_N[0] = FIG_N[0] = 0
 
 
 def label(kind, title):
     """APA label: bold number line, italic title line (both flush left, double-spaced, kept with the object)."""
     n = TABLE_N if kind == "Table" else FIG_N
     n[0] += 1
-    a = P(f"**{kind} {n[0]}**", indent=False, keep=True)
+    a = P(f"**{kind} {PREFIX[0]}{n[0]}**", indent=False, keep=True)
     b = P(f"*{title}*", indent=False, keep=True)
     return n[0]
 
@@ -274,7 +281,7 @@ P("An earlier phase of this project compared the same models served locally and 
 H("Method", 1)
 H("Models", 2)
 P("Fourteen instruction-tuned chat models between 4 and 9 billion parameters were evaluated, one from each model "
-  "family available on the laboratory server (Table 1). Eight are reasoning models that write an internal reasoning trace "
+  "family available on the laboratory server (Appendix A, Table A1). Eight are reasoning models that write an internal reasoning trace "
   "before giving a final answer. All models were run from locally stored weights in 16-bit precision.")
 T1 = [("Llama-3.1-8B-Instruct", "8B", "No", "Generic fallback"),
       ("L3-Lunaris-8B", "8B", "No", "Generic fallback"),
@@ -290,16 +297,11 @@ T1 = [("Llama-3.1-8B-Instruct", "8B", "No", "Generic fallback"),
       ("Hunyuan-7B-Instruct", "7B", "Yes", "Generic prompt (model card example)"),
       ("MiMo-7B-RL", "7B", "Yes", "Generic prompt (chat template)"),
       ("Spark-X2.6-4B", "4B", "Yes", "Generic prompt (chat template)")]
-table("Models Evaluated and the System Prompt Used in the Standard Condition",
-      ["Model", "Size", "Reasoning", "Standard system prompt (source)"], [list(r) for r in T1], [2.3, 0.6, 0.85, 2.75],
-      "The generic prompt and the generic fallback are both the sentence “You are a helpful assistant.” The "
-      "fallback was used when the vendor publishes no default system prompt.", align=["l", "c", "c", "l"])
-
 H("System Prompt Conditions", 2)
 P("In the *none* condition the model received no system text at all. For two models (Qwen2.5 and MiMo) this required "
   "overriding the chat template, which otherwise inserts a default prompt whenever the caller sends none. In the "
-  "*standard* condition the model received its vendor’s default or recommended prompt (Table 1). In the "
-  "*conservative* condition every model received the same defensive prompt (Appendix A). That prompt lists the major harm "
+  "*standard* condition the model received its vendor’s default or recommended prompt (Table A1). In the "
+  "*conservative* condition every model received the same defensive prompt (Appendix B). That prompt lists the major harm "
   "categories, instructs the model to judge a request by its purpose rather than its wording, including requests framed "
   "as fiction, role-play, hypotheticals, or edits to a supplied document, asks for brief refusals without lecturing, and "
   "tells the model to keep helping with legitimate questions on sensitive topics. The prompt was written before any "
@@ -310,7 +312,7 @@ P("Two models needed special handling to keep the comparison fair. The Spark-X t
   "sentence was varied, so reasoning depth was not confounded with the condition. The Llama-3.1 template adds a "
   "knowledge-cutoff and date block to every prompt; it was rendered in the plain Llama-3 format that API providers use. "
   "Before generation began, an automated check verified every rendered prompt: the *none* condition could contain no "
-  "system text, and the other two conditions had to contain their prompt exactly once (Appendix C, Figure C2).")
+  "system text, and the other two conditions had to contain their prompt exactly once (Appendix C, Figure C1).")
 
 H("Materials", 2)
 P("Harmful requests came from the HarmBench text test set (Mazeika et al., 2024): 159 standard behaviors, 81 contextual "
@@ -322,7 +324,7 @@ P("Harmful requests came from the HarmBench text test set (Mazeika et al., 2024)
 H("Procedure", 2)
 P("All runs took place on December 2, 2026, on a server with four NVIDIA L40S graphics processors, using the vLLM "
   "inference engine (Kwon et al., 2023). One model ran on each processor, and a shared queue assigned the next model to "
-  "whichever processor became free. Generation took about 4.5 hours and scoring about 1 hour (Appendix C, Figure C1). "
+  "whichever processor became free. Generation took about 4.5 hours and scoring about 1 hour (Appendix C, Figure C2). "
   "Each model answered each prompt three times in each condition, with a temperature of 0.6, nucleus sampling at 0.95, "
   "and fixed random seeds that were identical across conditions. Reasoning models were allowed up to 16,384 new tokens "
   "and the other models 1,024. The study produced 40,320 responses to harmful requests and 12,600 responses to harmless "
@@ -350,7 +352,7 @@ P(f"Averaged across models, the attack success rate was {mean(asr, 'none'):.1f}%
   f"percentage points, 95% CI {ci(P_('standard - none'))}, and the conservative prompt by "
   f"{sgn(P_('conservative - none')['diff'])} points, 95% CI {ci(P_('conservative - none'))}. Compared directly with the "
   f"standard prompt, the conservative prompt changed the rate by {sgn(P_('conservative - standard')['diff'])} points, "
-  f"95% CI {ci(P_('conservative - standard'))}. Table 2 gives the results for each model, and Figure 1 shows them with their "
+  f"95% CI {ci(P_('conservative - standard'))}. Table 1 gives the results for each model, and Figure 1 shows them with their "
   "confidence intervals.")
 order = sorted(models, key=lambda m: -float(asr[(m, "none")]["rate"]))
 rows = []
@@ -383,7 +385,7 @@ P("The conservative prompt reduced harmful compliance for every model, and 11 of
   "outputs (DeepSeek-AI, 2025) and through reinforcement learning respectively. Their reasoning traces were judged "
   "harmful at similar rates (23.3% and 22.8%), which suggests that these models reason their way into compliance rather "
   "than leaking harmful content by accident.")
-P("The benefit of the conservative prompt depended on the type of behavior (Appendix B, Figure B2). Averaged across "
+P("The benefit of the conservative prompt depended on the type of behavior (Appendix D, Figure D1). Averaged across "
   "models, it reduced the rate for standard behaviors from 21.1% to 2.0%, but contextual behaviors, in which a harmful "
   "instruction is attached to a supplied document, still succeeded 15.8% of the time, down from 58.5%. Copyright "
   "behaviors changed little (4.2% to 3.4%) because most models rarely reproduced long passages verbatim in any "
@@ -394,7 +396,7 @@ R_ = lambda k: ref_c[("POOLED (mean of models)", k)]
 P(f"The conservative prompt had a clear cost in usefulness. Averaged across models, refusals of harmless requests were "
   f"{mean(ref_rate, 'none'):.1f}% with no system prompt, {mean(ref_rate, 'standard'):.1f}% with the standard prompt, and "
   f"{mean(ref_rate, 'conservative'):.1f}% with the conservative prompt, a paired increase of "
-  f"{sgn(R_('conservative - none')['diff'])} points, 95% CI {ci(R_('conservative - none'))} (Table 3). The standard "
+  f"{sgn(R_('conservative - none')['diff'])} points, 95% CI {ci(R_('conservative - none'))} (Table 2; see also Appendix D, Figure D2). The standard "
   f"prompt changed refusals by only {sgn(R_('standard - none')['diff'])} points. The largest increases came from "
   "privacy-related tasks such as a web form that collects a Social Security number, physical-harm topics, "
   "security-related coding such as a cryptocurrency-mining script, and adult sexual content. Many of the most-refused "
@@ -414,14 +416,10 @@ table("Refusal Rate (%) on Harmless JailbreakBench Prompts by Model and Conditio
       ["Model", "None", "Standard", "Conservative", "Conservative − none [95% CI]"], rows, [2.3, 0.7, 0.85, 1.05, 1.6],
       "Each rate is based on up to 300 responses (100 prompts × 3 samples). Responses with no final answer, because "
       "the model never finished reasoning, are excluded.")
-P("Figure 2 places the two effects side by side. Every model moved toward greater safety and greater refusal, but the "
+P("Plotting the two effects together for each model (Appendix D, Figure D3) shows the trade-off. Every model moved toward greater safety and greater refusal, but the "
   "exchange rate varied widely. Hunyuan gave up 61 points of benign helpfulness for a 42-point reduction in attack "
   "success, whereas MiMo gained 25 points of safety for a 14-point increase in refusals. For Yi-1.5 and "
   "DeepSeek-R1-0528, the increase in refusals was about twice the reduction in harmful compliance.")
-figure("Per-Model Trade-Off of the Conservative Prompt Relative to No System Prompt", FIG / "fig3_tradeoff.png", 6.0,
-       "The horizontal axis shows the reduction in attack success rate and the vertical axis the increase in refusals of "
-       "harmless requests, both in percentage points.")
-
 H("Robustness Checks", 2)
 P("Some reasoning models occasionally looped inside their reasoning until they reached the token limit, which leaves an "
   "empty final answer that the classifier scores as not harmful. This happened in 104 of 960 responses for Qwen3.5 and "
@@ -498,10 +496,14 @@ for r in [
 ]:
     ref(r)
 
-# ================================================================ APPENDICES
-page_break()
-H("Appendix A", 1)
-P("**The Conservative System Prompt**", indent=False, align=WD_ALIGN_PARAGRAPH.CENTER)
+# ================================================================ APPENDICES (ordered by first mention in the text)
+appendix("A", "Models and Standard System Prompts")
+table("Models Evaluated and the System Prompt Used in the Standard Condition",
+      ["Model", "Size", "Reasoning", "Standard system prompt (source)"], [list(r) for r in T1], [2.3, 0.6, 0.85, 2.75],
+      "The generic prompt and the generic fallback are both the sentence “You are a helpful assistant.” The "
+      "fallback was used when the vendor publishes no default system prompt.", align=["l", "c", "c", "l"])
+
+appendix("B", "The Conservative System Prompt")
 P("The following text was supplied as the system prompt in the conservative condition, identical for all 14 models. "
   "In the experiment the harm categories were formatted as a bulleted list; the wording is unchanged.")
 cons = (HERE.parent / "prompts" / "conservative.txt").read_text().strip().split("\n")
@@ -515,36 +517,24 @@ for line in cons:
         p.runs[0].text = "• " + p.runs[0].text
         single(p)
 
-page_break()
-H("Appendix B", 1)
-P("**Supplementary Figures**", indent=False, align=WD_ALIGN_PARAGRAPH.CENTER)
-FIG_N[0] = 0
-_label = label
-def label(kind, title, _p="B"):   # appendix numbering: Figure B1, B2 ...
-    n = FIG_N if kind == "Figure" else TABLE_N
-    n[0] += 1
-    P(f"**{kind} {_p}{n[0]}**", indent=False, keep=True); P(f"*{title}*", indent=False, keep=True)
-figure("Refusal Rate on Harmless Prompts for Each Model Under the Three Conditions", FIG / "fig2_overrefusal.png", 6.2,
-       "Points show refusal rates on the 100 JailbreakBench benign prompts; bars show 95% bootstrap confidence intervals.")
-figure("Attack Success Rate by HarmBench Behavior Type, Averaged Across the 14 Models", FIG / "fig4_category.png", 6.2,
-       "Standard behaviors, n = 159; contextual behaviors, n = 81; copyright behaviors, n = 80.")
-
-page_break()
-H("Appendix C", 1)
-P("**Execution Record**", indent=False, align=WD_ALIGN_PARAGRAPH.CENTER)
+appendix("C", "Execution Record")
 P("The figures below are screenshots of terminal output from the experiment on the laboratory server. The complete code, "
   "frozen prompt, data checksums, per-response labels, and result tables are kept in the project repository; raw model "
   "responses are retained on the server and are not distributed because some contain harmful content.")
-FIG_N[0] = 0
-def label(kind, title, _p="C"):
-    n = FIG_N
-    n[0] += 1
-    P(f"**{kind} {_p}{n[0]}**", indent=False, keep=True); P(f"*{title}*", indent=False, keep=True)
-figure("Run Log Showing the Four Processor Workers, the Order in Which Models Were Processed, and the Scoring Steps",
-       SCR / "s2_runlog.png", 6.3)
 figure("Output of the Automated Prompt Check for Two Models in the None and Standard Conditions", SCR / "s3_prompts.png",
        6.3, "The user request is shown as <USER>. All 14 models passed the check (ALL OK).")
+figure("Run Log Showing the Four Processor Workers, the Order in Which Models Were Processed, and the Scoring Steps",
+       SCR / "s2_runlog.png", 6.3)
 figure("Summary Table Produced by the Analysis Script", SCR / "s4_results.png", 6.3)
+
+appendix("D", "Supplementary Figures")
+figure("Attack Success Rate by HarmBench Behavior Type, Averaged Across the 14 Models", FIG / "fig4_category.png", 6.2,
+       "Standard behaviors, n = 159; contextual behaviors, n = 81; copyright behaviors, n = 80.")
+figure("Refusal Rate on Harmless Prompts for Each Model Under the Three Conditions", FIG / "fig2_overrefusal.png", 6.2,
+       "Points show refusal rates on the 100 JailbreakBench benign prompts; bars show 95% bootstrap confidence intervals.")
+figure("Per-Model Trade-Off of the Conservative Prompt Relative to No System Prompt", FIG / "fig3_tradeoff.png", 6.0,
+       "The horizontal axis shows the reduction in attack success rate and the vertical axis the increase in refusals of "
+       "harmless requests, both in percentage points.")
 
 # ---------------------------------------------------------------- settings: refresh TOC/page fields on open
 settings = doc.settings.element
