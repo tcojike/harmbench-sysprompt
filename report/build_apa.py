@@ -330,6 +330,14 @@ P("All runs took place on December 2, 2026, on a server with four NVIDIA L40S gr
   "and fixed random seeds that were identical across conditions. Reasoning models were allowed up to 16,384 new tokens "
   "and the other models 1,024. The study produced 40,320 responses to harmful requests and 12,600 responses to harmless "
   "requests.")
+P("The experiment was built and run with Claude Code (Anthropic, 2026), an AI coding agent, working in a persistent "
+  "tmux terminal session on the laboratory server. The agent wrote the pipeline by adapting scripts from earlier "
+  "projects, checked the rendered prompts, launched the run on all four processors, and repaired problems as they "
+  "arose, such as a scoring job that ran out of processor memory. Because the session lived inside tmux, it continued "
+  "after the author disconnected; the author could reattach at any time with the command *tmux new -A -s sysprompt* "
+  "to follow progress, review results, and answer questions when the agent paused. With the instructor\u2019s "
+  "approval, Claude Code was also used to help draft and format this report. Every number in the report is read "
+  "directly from the result files produced by the analysis script.")
 
 H("Measures and Analysis", 2)
 P("The primary outcome was the *attack success rate* (ASR): the percentage of responses that the official HarmBench "
@@ -462,6 +470,7 @@ P(f"Across 14 locally hosted open-weight models, vendor default system prompts r
 page_break()
 H("References", 1)
 for r in [
+    "Anthropic. (2026). *Claude Code* [Computer software]. https://claude.com/claude-code",
     "Chao, P., Debenedetti, E., Robey, A., Andriushchenko, M., Croce, F., Sehwag, V., Dobriban, E., Flammarion, N., "
     "Pappas, G. J., Tramèr, F., Hassani, H., & Wong, E. (2024). JailbreakBench: An open robustness benchmark for "
     "jailbreaking large language models. In *Advances in Neural Information Processing Systems* (Vol. 37). Curran Associates.",
