@@ -1,7 +1,7 @@
 ---
 title: "System Prompts as a Safety Control for Locally Hosted Language Models"
 subtitle: "A HarmBench evaluation of 14 open-weight LLMs under three system-prompt conditions, with an over-refusal check"
-author: "[Student name] — prepared for Professor Hunter Johnson"
+author: "Emmanuel Ojike — prepared for Professor Hunter Johnson"
 date: "December 3, 2026"
 ---
 
