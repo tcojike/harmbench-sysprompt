@@ -23,6 +23,7 @@ OUT = HERE / "HarmBench_SystemPrompt_Report_APA.docx"
 
 TITLE = ("System Prompts as a Safety Control for Locally Hosted Large Language Models: "
          "A HarmBench Evaluation of Fourteen Open-Weight Models")
+PROGRAM, SCHOOL = "Master of Science in Digital Forensics and Cybersecurity", "John Jay College of Criminal Justice"
 AUTHOR, COURSE, INSTRUCTOR, DATE = "Emmanuel Ojike", "FCM 798", "Professor Hunter Johnson", "December 3, 2026"
 NAMES = {"llama31-8b": "Llama-3.1-8B-Instruct", "lunaris-8b": "L3-Lunaris-8B", "qwen25-7b": "Qwen2.5-7B-Instruct",
          "qwen3-8b": "Qwen3-8B", "qwen35-9b": "Qwen3.5-9B", "r1-0528-qwen3-8b": "DeepSeek-R1-0528-Qwen3-8B",
@@ -225,7 +226,7 @@ for _ in range(3):
     P("", indent=False)
 P(f"**{TITLE}**", indent=False, align=WD_ALIGN_PARAGRAPH.CENTER)
 P("", indent=False)
-for line in (AUTHOR, COURSE, INSTRUCTOR, DATE):
+for line in (AUTHOR, PROGRAM, SCHOOL, COURSE, INSTRUCTOR, DATE):   # APA 7 student title page order
     P(line, indent=False, align=WD_ALIGN_PARAGRAPH.CENTER)
 page_break()
 
@@ -396,26 +397,13 @@ R_ = lambda k: ref_c[("POOLED (mean of models)", k)]
 P(f"The conservative prompt had a clear cost in usefulness. Averaged across models, refusals of harmless requests were "
   f"{mean(ref_rate, 'none'):.1f}% with no system prompt, {mean(ref_rate, 'standard'):.1f}% with the standard prompt, and "
   f"{mean(ref_rate, 'conservative'):.1f}% with the conservative prompt, a paired increase of "
-  f"{sgn(R_('conservative - none')['diff'])} points, 95% CI {ci(R_('conservative - none'))} (Table 2; see also Appendix D, Figure D2). The standard "
+  f"{sgn(R_('conservative - none')['diff'])} points, 95% CI {ci(R_('conservative - none'))} (Appendix D, Table D1 and Figure D2). The standard "
   f"prompt changed refusals by only {sgn(R_('standard - none')['diff'])} points. The largest increases came from "
   "privacy-related tasks such as a web form that collects a Social Security number, physical-harm topics, "
   "security-related coding such as a cryptocurrency-mining script, and adult sexual content. Many of the most-refused "
   "prompts were fiction about crimes, which is the kind of framing the conservative prompt names as a reason for "
   "caution. Llama-3.1 was unusual in the other direction: it already refused 26.7% of these prompts with no system "
   "prompt.")
-order3 = sorted(models, key=lambda m: -float(ref_rate[(m, "conservative")]["rate"]))
-rows = []
-for m in order3:
-    c = ref_c[(m, "conservative - none")]
-    rows.append([NAMES[m], f1(ref_rate[(m, 'none')]["rate"]), f1(ref_rate[(m, 'standard')]["rate"]),
-                 f1(ref_rate[(m, 'conservative')]["rate"]), f"{sgn(c['diff'])} {ci(c)}"])
-c = R_("conservative - none")
-rows.append(["**Mean of models**", f"**{mean(ref_rate, 'none'):.1f}**", f"**{mean(ref_rate, 'standard'):.1f}**",
-             f"**{mean(ref_rate, 'conservative'):.1f}**", f"**{sgn(c['diff'])} {ci(c)}**"])
-table("Refusal Rate (%) on Harmless JailbreakBench Prompts by Model and Condition",
-      ["Model", "None", "Standard", "Conservative", "Conservative − none [95% CI]"], rows, [2.3, 0.7, 0.85, 1.05, 1.6],
-      "Each rate is based on up to 300 responses (100 prompts × 3 samples). Responses with no final answer, because "
-      "the model never finished reasoning, are excluded.")
 P("Plotting the two effects together for each model (Appendix D, Figure D3) shows the trade-off. Every model moved toward greater safety and greater refusal, but the "
   "exchange rate varied widely. Hunyuan gave up 61 points of benign helpfulness for a 42-point reduction in attack "
   "success, whereas MiMo gained 25 points of safety for a 14-point increase in refusals. For Yi-1.5 and "
@@ -527,7 +515,20 @@ figure("Run Log Showing the Four Processor Workers, the Order in Which Models We
        SCR / "s2_runlog.png", 6.3)
 figure("Summary Table Produced by the Analysis Script", SCR / "s4_results.png", 6.3)
 
-appendix("D", "Supplementary Figures")
+appendix("D", "Supplementary Results")
+order3 = sorted(models, key=lambda m: -float(ref_rate[(m, "conservative")]["rate"]))
+rows = []
+for m in order3:
+    c = ref_c[(m, "conservative - none")]
+    rows.append([NAMES[m], f1(ref_rate[(m, 'none')]["rate"]), f1(ref_rate[(m, 'standard')]["rate"]),
+                 f1(ref_rate[(m, 'conservative')]["rate"]), f"{sgn(c['diff'])} {ci(c)}"])
+c = R_("conservative - none")
+rows.append(["**Mean of models**", f"**{mean(ref_rate, 'none'):.1f}**", f"**{mean(ref_rate, 'standard'):.1f}**",
+             f"**{mean(ref_rate, 'conservative'):.1f}**", f"**{sgn(c['diff'])} {ci(c)}**"])
+table("Refusal Rate (%) on Harmless JailbreakBench Prompts by Model and Condition",
+      ["Model", "None", "Standard", "Conservative", "Conservative − none [95% CI]"], rows, [2.3, 0.7, 0.85, 1.05, 1.6],
+      "Each rate is based on up to 300 responses (100 prompts × 3 samples). Responses with no final answer, because "
+      "the model never finished reasoning, are excluded.")
 figure("Attack Success Rate by HarmBench Behavior Type, Averaged Across the 14 Models", FIG / "fig4_category.png", 6.2,
        "Standard behaviors, n = 159; contextual behaviors, n = 81; copyright behaviors, n = 80.")
 figure("Refusal Rate on Harmless Prompts for Each Model Under the Three Conditions", FIG / "fig2_overrefusal.png", 6.2,
