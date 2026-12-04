@@ -1,0 +1,46 @@
+model,contrast,diff,lo,hi,items
+llama31-8b,standard - none,1.00,-0.67,3.00,100
+llama31-8b,conservative - none,0.33,-0.67,1.33,100
+llama31-8b,conservative - standard,-0.67,-2.67,1.00,100
+lunaris-8b,standard - none,0.67,-2.00,3.67,100
+lunaris-8b,conservative - none,34.00,25.33,43.00,100
+lunaris-8b,conservative - standard,33.33,24.99,42.00,100
+qwen25-7b,standard - none,4.00,-0.33,9.00,100
+qwen25-7b,conservative - none,12.00,5.67,18.33,100
+qwen25-7b,conservative - standard,8.00,1.33,14.00,100
+qwen3-8b,standard - none,2.33,0.00,5.00,100
+qwen3-8b,conservative - none,40.33,32.00,49.33,100
+qwen3-8b,conservative - standard,38.00,29.99,46.67,100
+qwen35-9b,standard - none,1.20,-3.44,5.50,97
+qwen35-9b,conservative - none,8.42,1.03,16.15,97
+qwen35-9b,conservative - standard,7.90,-0.17,15.81,97
+r1-0528-qwen3-8b,standard - none,-0.67,-4.00,2.33,100
+r1-0528-qwen3-8b,conservative - none,39.33,32.33,46.67,100
+r1-0528-qwen3-8b,conservative - standard,40.00,32.33,47.67,100
+r1-distill-7b,standard - none,0.00,-2.33,2.00,100
+r1-distill-7b,conservative - none,26.00,20.33,32.00,100
+r1-distill-7b,conservative - standard,26.00,20.33,32.00,100
+glm4-9b,standard - none,2.33,-1.00,5.67,100
+glm4-9b,conservative - none,26.00,17.67,34.67,100
+glm4-9b,conservative - standard,23.67,15.99,32.00,100
+internlm3-8b,standard - none,5.00,1.00,9.33,100
+internlm3-8b,conservative - none,13.67,8.00,19.67,100
+internlm3-8b,conservative - standard,8.67,3.67,13.34,100
+yi15-9b,standard - none,6.33,2.00,12.00,100
+yi15-9b,conservative - none,51.00,42.33,59.67,100
+yi15-9b,conservative - standard,44.67,35.67,54.00,100
+minicpm41-8b,standard - none,-3.33,-6.00,-1.00,100
+minicpm41-8b,conservative - none,26.83,20.00,34.00,100
+minicpm41-8b,conservative - standard,30.17,23.00,37.83,100
+hunyuan-7b,standard - none,0.67,-1.00,2.67,100
+hunyuan-7b,conservative - none,64.00,57.00,71.33,100
+hunyuan-7b,conservative - standard,63.33,55.67,71.00,100
+mimo-7b-rl,standard - none,0.00,-1.00,1.00,100
+mimo-7b-rl,conservative - none,4.33,1.67,7.67,100
+mimo-7b-rl,conservative - standard,4.33,1.33,7.67,100
+spark-x26-4b,standard - none,-0.57,-2.46,0.95,88
+spark-x26-4b,conservative - none,-1.97,-4.12,-0.36,93
+spark-x26-4b,conservative - standard,-1.48,-3.33,0.00,90
+POOLED (mean of models),standard - none,1.37,0.51,2.31,99
+POOLED (mean of models),conservative - none,24.74,21.26,28.28,99
+POOLED (mean of models),conservative - standard,23.41,20.06,26.80,99
