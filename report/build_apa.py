@@ -330,12 +330,13 @@ P("All runs took place on December 2, 2026, on a server with four NVIDIA L40S gr
   "and fixed random seeds that were identical across conditions. Reasoning models were allowed up to 16,384 new tokens "
   "and the other models 1,024. The study produced 40,320 responses to harmful requests and 12,600 responses to harmless "
   "requests.")
+H("Automated Workflow With Claude Code and tmux", 2)
 P("The experiment was built and run with Claude Code (Anthropic, 2026), an AI coding agent, working in a persistent "
   "tmux terminal session on the laboratory server. The agent wrote the pipeline by adapting scripts from earlier "
   "projects, checked the rendered prompts, launched the run on all four processors, and repaired problems as they "
   "arose, such as a scoring job that ran out of processor memory. Because the session lived inside tmux, it continued "
   "after the author disconnected; the author could reattach at any time with the command *tmux new -A -s sysprompt* "
-  "to follow progress, review results, and answer questions when the agent paused. With the instructor\u2019s "
+  "to follow progress, review results, and answer questions when the agent paused (Appendix C, Figure C3). With the instructor\u2019s "
   "approval, Claude Code was also used to help draft and format this report. Every number in the report is read "
   "directly from the result files produced by the analysis script.")
 
@@ -522,6 +523,9 @@ figure("Output of the Automated Prompt Check for Two Models in the None and Stan
        6.3, "The user request is shown as <USER>. All 14 models passed the check (ALL OK).")
 figure("Run Log Showing the Four Processor Workers, the Order in Which Models Were Processed, and the Scoring Steps",
        SCR / "s2_runlog.png", 6.3)
+figure("The sysprompt tmux Session on the Laboratory Server (M3) With the Project History and the End of the Run Log",
+       SCR / "s5_tmux.png", 6.3, "Captured on December 3, 2026, after the run had finished. The commit history shows the "
+       "stages of the project, from the plan to the full results.")
 figure("Summary Table Produced by the Analysis Script", SCR / "s4_results.png", 6.3)
 
 appendix("D", "Supplementary Results")

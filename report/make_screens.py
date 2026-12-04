@@ -11,6 +11,7 @@ SHOTS = {
     "s1_project.png": ["ls", "ls src scripts prompts data", "fold -s -w 110 prompts/conservative.txt | head -12; echo '   [...]'"],
     "s2_runlog.png": [f"grep -E 'run=|check_prompts|gen (start|ok)|judge_harmbench ok|analyze|done' {R}/logs/run.log | grep -v early | sed -e 's|/home/emmanuel/harmbench-sysprompt/||' -e 's/ stages=.*//'"],
     "s3_prompts.png": [f"grep -A1 -E '^--- (qwen25-7b|llama31-8b) ' {R}/logs/check_prompts_vllm.log | grep -v '^--$' | cut -c1-118; tail -1 {R}/logs/check_prompts_vllm.log"],
+    "s5_tmux.png": ["hostname", "tmux ls", "git log --oneline | tail -4", f"tail -3 {R}/logs/run.log | cut -c1-118"],
     "s4_results.png": ["sed -n '7,22p' results/full-20261202-1421/summary.md | cut -c1-118"],
 }
 for fn, cmds in SHOTS.items():
