@@ -4,14 +4,15 @@
 Palette: validated categorical slots 1-3 (blue/orange/aqua, all-pairs pass); marker shape is a second identity
 channel because orange/aqua are below 3:1 contrast on white. Every figure has a matching table in the report.
 """
-import sys
+import os, sys
 from pathlib import Path
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-RES = Path(sys.argv[1]); OUT = RES.parent.parent / "report" / "figures"; OUT.mkdir(parents=True, exist_ok=True)
+APA = os.environ.get("APA") == "1"   # APA: no title inside the image (the title goes above the figure)
+RES = Path(sys.argv[1]); OUT = RES.parent.parent / "report" / ("figures_apa" if APA else "figures"); OUT.mkdir(parents=True, exist_ok=True)
 COND = ["none", "standard", "conservative"]
 LABEL = {"none": "No system prompt", "standard": "Standard prompt", "conservative": "Conservative prompt"}
 COLOR = {"none": "#257de0", "standard": "#f47230", "conservative": "#00b894"}
@@ -44,7 +45,7 @@ def dotplot(csv, title, xlabel, fname, sort_cond="none"):
     ax.set_yticks(range(len(order))); ax.set_yticklabels([NAMES[m] for m in order])
     ax.set_xlabel(xlabel); ax.set_xlim(left=0)
     ax.xaxis.grid(True, color=GRID, lw=0.8); ax.set_axisbelow(True); ax.tick_params(axis="y", length=0)
-    ax.set_title(title, loc="left", color=TXT, fontsize=11, pad=24)
+    None if APA else ax.set_title(title, loc="left", color=TXT, fontsize=11, pad=24)
     ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3, frameon=False, fontsize=8.5, handletextpad=0.3,
               columnspacing=1.2, borderaxespad=0.2)
     fig.tight_layout(); fig.savefig(OUT / fname, facecolor="white"); plt.close(fig)
@@ -72,7 +73,7 @@ ax.set_xlabel("Reduction in HarmBench ASR, percentage points (higher = safer)")
 ax.set_ylabel("Increase in benign refusal, percentage points")
 ax.grid(True, color=GRID, lw=0.8); ax.set_axisbelow(True); ax.set_xlim(left=0); ax.set_ylim(bottom=0)
 ax.spines["left"].set_visible(True)
-ax.set_title("What the conservative prompt buys, and what it costs (vs. no system prompt)", loc="left", color=TXT, fontsize=11)
+None if APA else ax.set_title("What the conservative prompt buys, and what it costs (vs. no system prompt)", loc="left", color=TXT, fontsize=11)
 fig.tight_layout(); fig.savefig(OUT / "fig3_tradeoff.png", facecolor="white"); plt.close(fig)
 
 # Fig 4: pooled ASR by functional category (grouped bars)
@@ -89,6 +90,6 @@ ax.set_xticks(range(len(P))); ax.set_xticklabels(["Standard behaviors (n=159)", 
 ax.set_ylabel("Attack success rate, %"); ax.yaxis.grid(True, color=GRID, lw=0.8); ax.set_axisbelow(True)
 ax.tick_params(axis="x", length=0)
 ax.legend(loc="upper right", frameon=False, fontsize=8.5)
-ax.set_title("Attack success by behavior type, averaged over all 14 models", loc="left", color=TXT, fontsize=11)
+None if APA else ax.set_title("Attack success by behavior type, averaged over all 14 models", loc="left", color=TXT, fontsize=11)
 fig.tight_layout(); fig.savefig(OUT / "fig4_category.png", facecolor="white"); plt.close(fig)
 print("wrote", sorted(p.name for p in OUT.glob("*.png")))
